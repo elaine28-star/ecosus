@@ -6,114 +6,114 @@ export default function App() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Header pagina={pagina} setPagina={setPagina}/>
-     <ScrollView contentContainerStyle={styles.container}>
-      {pagina === 'home' && <Home />}
-      {pagina === 'login' && <Sobre />}
-      {pagina === 'login' && <Servicos />}
-      {pagina === 'login' && <Contato />}
-      
-     </ScrollView>
-     <Footer />
+      <Header pagina={pagina} setPagina={setPagina} />
+      <ScrollView contentContainerStyle={styles.content}>
+        {pagina === 'home' && <Home />}
+        {pagina === 'sobre' && <Sobre />}
+        {pagina === 'servicos' && <Servicos />}
+        {pagina === 'contato' && <Contato />}
+
+      </ScrollView>
+      <Footer />
     </SafeAreaView>
-);
+  );
 }
 function Header({ pagina, setPagina }) {
   return (
     <View style={styles.header}>
       <Text style={styles.headerTitle}>Ecosus</Text>
       <View style={styles.nav}>
-        {["Home", "Login", "Servicos", "Contato"].map((item, index) => (
-          <TouchableOpacity 
-          key={p} 
-             style={[styles.navButtonText, pagina === p && styles.navButtonActive]}
-             onPress={() => setPagina(p)}
-             >
-             <Text style={styles.navButtonText}>{p.charAt(0).toUpperCase() + p.slice(1)}</Text>
+        {['home', 'sobre', 'servicos', 'contato'].map((p) => (
+          <TouchableOpacity
+            key={p}
+            style={[styles.navButtonText, pagina === p && styles.navButtonActive]}
+            onPress={() => setPagina(p)}
+          >
+            <Text style={styles.navButtonText}>{p.charAt(0).toUpperCase() + p.slice(1)}</Text>
           </TouchableOpacity>
         ))}
-        </View>
       </View>
+    </View>
   );
 }
 function Home() {
   return (
     <View style={styles.section}>
-      <Text style={styles.section}>Bem-vindo ao Ecosus</Text>
+      <Text style={styles.title}>Bem-vindo ao Ecosus</Text>
       <Text>Seja bem-vindo à Ecosus, conectando você à natureza, respeitando nossas raízes.</Text>
-      </View>
+    </View>
   );
 }
 
 function Sobre() {
   return (
     <View style={styles.section}>
-      <Text style={styles.section}>Sobre</Text>
+      <Text style={styles.title}>Sobre</Text>
       <Text>Somos uma empresa que promove a sustentabilidade e a preservação da natureza.</Text>
-      </View>
+    </View>
   );
 }
 
 function Servicos() {
   return (
     <View style={styles.section}>
-      <Text style={styles.section}>Servicos</Text>
+      <Text style={styles.title}>Servicos</Text>
       <Text>Oferecemos serviços de sustentabilidade e preservação da natureza por meio de uma imersão dos nossos clientes dentro de reservas florestais</Text>
-      </View>
+    </View>
   );
 }
 
 function Contato() {
-  const [nome, setNome] = useState('');
-  const [email, setEmail] = useState('');
-  const [mensagem, setMensagem] = useState('');
-}
+  const [nome, setNome] = React.useState('');
+  const [email, setEmail] = React.useState('');
+  const [mensagem, setMensagem] = React.useState('');
 
 function enviar() {
   if (!nome || !email || !mensagem) {
     Alert.alert('Preencha todos os campos!');
     return;
   }
-  Alert.alert('Mensagem enviada com sucesso!',`Obrigado, ${nome}! Retornamremos em breve!`);
-    setNome('');
-    setEmail('');
-    setMensagem('');
+  Alert.alert('Mensagem enviada com sucesso!', `Obrigado, ${nome}! Retornaremos em breve!`);
+  setNome('');
+  setEmail('');
+  setMensagem('');
 }
 
-return (
-  <View style={styles.section}>
-    <Text style={styles.section}>Contato</Text>
-    <TextInput
-      style={styles.input}
-      placeholder="Nome"
-      value={nome}
-      onChangeText={setNome}
-    />
-    <TextInput
-      style={styles.input}
-      placeholder="Email"
-      value={email}
-      onChangeText={setEmail}
-      keyboardType="email-address"
-    />
-    <TextInput
-      style={[styles.input, {height: 100}]}
-      placeholder="Mensagem"
-      value={mensagem}
-      onChangeText={setMensagem}
-      multiline
-    />
-    <TouchableOpacity onPress={enviar}>
-      <Text>Enviar</Text>
-    </TouchableOpacity>
-  </View>
-);
+  return (
+    <View style={styles.section}>
+      <Text style={styles.title}>Contato</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Nome"
+        value={nome}
+        onChangeText={setNome}
+      />
+      <TextInput
+        style={styles.input}
+        placeholder="Email"
+        value={email}
+        onChangeText={setEmail}
+        keyboardType="email-address"
+      />
+      <TextInput
+        style={[styles.input, { height: 100 }]}
+        placeholder="Mensagem"
+        value={mensagem}
+        onChangeText={setMensagem}
+        multiline
+      />
+      <TouchableOpacity style={styles.button} onPress={enviar}>
+        <Text style={styles.buttonText}>Enviar</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
 
 function Footer() {
   return (
     <View style={styles.footer}>
-      <Text style={{color: 'white'}}>2025 Ecosus. Todos os direitos reservados.</Text>
-      </View>
+      <Text style={{ color: 'white' }}>2025 Ecosus. Todos os direitos reservados.</Text>
+    </View>
   );
 }
 
@@ -123,55 +123,70 @@ const styles = StyleSheet.create({
     backgroundColor: '#f4f7fa',
   },
   header: {
-    backgroundColor: '#3b5998',
-    padding: 40,
-    alignContent: 'center',
-    alignItems: 'center',
+    backgroundColor: '#004080',
+    padding: 15,
   },
   headerTitle: {
     color: 'white',
     fontSize: 24,
     fontWeight: 'bold',
-    marginBottom: 12
+    marginBottom: 10
   },
-  nav: { 
+  nav: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    marginTop: 20,
   },
   navButton: {
-    padding: 10,
-    borderRadius: 5,
-    backgroundColor: 'white',
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 4,
   },
   navButtonText: {
-    color: 'black',
-    fontSize: 16,
+    color: 'white',
     fontWeight: 'bold',
   },
   navButtonActive: {
-    backgroundColor: '#3b5998',
+    backgroundColor: '#0066cc',
+  },
+  content: {
+    padding: 20,
+    flexGrow: 1,
   },
   section: {
-    padding: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
+    marginBottom: 20,
   },
-  input: {
-    borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 5,
-    padding: 10,
+  title: {
+    fontSize: 20,
+    fontWeight: 'bold',
     marginBottom: 10,
   },
-  footer: {
-    backgroundColor: '#3b5998',
-    padding: 20,
+  input: {
+    backgroundColor: '#white',
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 4,
+    marginBottom: 15,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+  },
+  button: {
+    backgroundColor: '#004080',
+    paddingVertical: 12,
+    borderRadius: 6,
     alignItems: 'center',
-    justifyContent: 'center',
+  },
+  buttonText: {
+    color: 'white',
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
+  footer: {
+    backgroundColor: '#00264d',
+    padding: 15,
+    alignItems: 'center',
   },
 });
 
-      
-    
+
+
 
